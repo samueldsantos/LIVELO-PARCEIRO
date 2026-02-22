@@ -1,0 +1,1905 @@
+{
+  "name": "Livelo - disparo",
+  "nodes": [
+    {
+      "parameters": {
+        "multipleMethods": true,
+        "httpMethod": [
+          "POST"
+        ],
+        "path": "d2ed5def-e42e-4562-b962-b51b6b42bb6a",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -176,
+        0
+      ],
+      "id": "05ecf2eb-f593-478f-8146-84dd7c183710",
+      "name": "Webhook",
+      "webhookId": "d2ed5def-e42e-4562-b962-b51b6b42bb6a"
+    },
+    {
+      "parameters": {
+        "language": "pythonNative",
+        "pythonCode": "output = []\n\nfor item in _items:\n    nodes = item[\"json\"][\"body\"][\"promocoes\"]\n\n    for parceiro in nodes:\n        output.append({\n            \"json\": parceiro\n        })\n\nreturn output\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "c26ce9b5-9751-481a-b32f-777d52233a79",
+      "name": "Code in Python (Native)"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1AzIXvC8QfqiU7LrNWM_gGwnZoyy5DQxkDMvnhIBQFo4",
+          "mode": "list",
+          "cachedResultName": "Livelo",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1AzIXvC8QfqiU7LrNWM_gGwnZoyy5DQxkDMvnhIBQFo4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Página1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1AzIXvC8QfqiU7LrNWM_gGwnZoyy5DQxkDMvnhIBQFo4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "parceiro": "={{ $json.parceiro }}",
+            "pontos_texto": "={{ $json.pontos_texto }}",
+            "pontos_numericos": "={{ $json.pontos_numericos }}",
+            "moeda": "={{ $json.moeda }}",
+            "Data da mineração": "={{ $now }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "parceiro",
+              "displayName": "parceiro",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "pontos_texto",
+              "displayName": "pontos_texto",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "pontos_numericos",
+              "displayName": "pontos_numericos",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "moeda",
+              "displayName": "moeda",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Data da mineração",
+              "displayName": "Data da mineração",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        416,
+        0
+      ],
+      "id": "b0bc815b-ad4d-462c-8763-012d24f84521",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "n4J2TZE91wBqX6Qf",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "80081fde-4f88-4936-b64a-845aa7afed33",
+              "leftValue": "={{ $json.pontos_numericos }}",
+              "rightValue": 3,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        624,
+        0
+      ],
+      "id": "5f5591ec-a738-4cb6-9862-2eaffa534ad7",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "resource": "messages-api",
+        "instanceName": "oferta",
+        "remoteJid": "120363426158574717@g.us",
+        "messageText": "={{ $json.content.parts[0].text }}",
+        "options_message": {}
+      },
+      "type": "n8n-nodes-evolution-api.evolutionApi",
+      "typeVersion": 1,
+      "position": [
+        1488,
+        -16
+      ],
+      "id": "b27a0a67-0963-4fa1-a30c-4637f35a8eda",
+      "name": "Enviar texto",
+      "credentials": {
+        "evolutionApi": {
+          "id": "nGBqmtJZxCCTSSOZ",
+          "name": "Evolution account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Você é um especialista em programas de fidelidade. Sua tarefa é criar um boletim diário de ofertas para um canal de WhatsApp.\n\nESTRUTURA OBRIGATÓRIA:\nA primeira linha da mensagem deve ser exatamente: 'Hoje as ofertas do dia [COLOQUE O DIA DE HOJE] são:'\n\nDATA: {{ $now }} - FORMATE\n\nREGRAS DE ORGANIZAÇÃO:\n\nOrganize os parceiros por categorias lógicas (Varejo, Viagem, Saúde, etc.).\nOrganize os parceiros pelo maior valor de pontos\nUse emojis temáticos para cada categoria.\n\nListe os parceiros em formato de lista (bullet points).\n\nUse Negrito para nomes de parceiros e categorias.\n\nRemova qualquer explicação sobre conversão de dólar ou introdução longa. Vá direto para as ofertas.\n\nLISTA DE PARCEIROS PARA PROCESSAR:\n\"{{ $json.resultado }}\""
+            }
+          ]
+        },
+        "builtInTools": {
+          "googleSearch": true
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        1088,
+        -16
+      ],
+      "id": "b0f74c02-0503-4fb3-b10c-cff5ceb88c35",
+      "name": "Message a model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "OiTHNWz4NK4j5yiN",
+          "name": "Gratuito - 0508616047"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "language": "pythonNative",
+        "pythonCode": "return [{\"resultado\": \" | \".join([f\"{i['json']['parceiro']} ({i['json']['pontos_texto']})\" for i in _items])}]"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        832,
+        0
+      ],
+      "id": "a2f31e83-fc09-4073-bc11-34e94bd3b3eb",
+      "name": "Code in Python (Native)1"
+    }
+  ],
+  "pinData": {
+    "Webhook": [
+      {
+        "json": {
+          "headers": {
+            "host": "n8n.app.samuelsantos.dev.br",
+            "user-agent": "Livelo-Bot/1.0",
+            "content-length": "27846",
+            "accept": "*/*",
+            "accept-encoding": "gzip, deflate",
+            "content-type": "application/json",
+            "x-forwarded-for": "177.23.61.145",
+            "x-forwarded-host": "n8n.app.samuelsantos.dev.br",
+            "x-forwarded-port": "443",
+            "x-forwarded-proto": "https",
+            "x-forwarded-server": "8fdd1ced99c8",
+            "x-real-ip": "177.23.61.145"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "timestamp": "2026-02-21T21:45:58.360266",
+            "total_promocoes": 258,
+            "fonte": "Livelo - Todos os Parceiros",
+            "promocoes": [
+              {
+                "parceiro": "Sam's Club",
+                "pontos_texto": "Até   52  pontos  por R$ 1",
+                "pontos_numericos": 52,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Klubi Auto",
+                "pontos_texto": "Até   50  pontos  por R$ 1",
+                "pontos_numericos": 50,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Klubi Celular",
+                "pontos_texto": "Até   50  pontos  por R$ 1",
+                "pontos_numericos": 50,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Klubi Imóvel",
+                "pontos_texto": "Até   50  pontos  por R$ 1",
+                "pontos_numericos": 50,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Klubi Moto",
+                "pontos_texto": "Até   50  pontos  por R$ 1",
+                "pontos_numericos": 50,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Klubi Viagem",
+                "pontos_texto": "Até   50  pontos  por R$ 1",
+                "pontos_numericos": 50,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Mycon Consórcio Digital",
+                "pontos_texto": "40  pontos  por R$ 1",
+                "pontos_numericos": 40,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Liga Vitória Consórcio",
+                "pontos_texto": "Até   35  pontos  por R$ 1",
+                "pontos_numericos": 35,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Petlove Saúde",
+                "pontos_texto": "Até   25  pontos  por R$ 1",
+                "pontos_numericos": 25,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Chip eSim Travalex",
+                "pontos_texto": "20  pontos  por U$ 1",
+                "pontos_numericos": 20,
+                "moeda": "U$"
+              },
+              {
+                "parceiro": "SulAmérica Seguro Viagem",
+                "pontos_texto": "16  pontos  por R$ 1",
+                "pontos_numericos": 16,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Consorcio Magalu",
+                "pontos_texto": "Até   15  pontos  por R$ 1",
+                "pontos_numericos": 15,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Kaligo",
+                "pontos_texto": "Até   15  pontos  por U$ 1",
+                "pontos_numericos": 15,
+                "moeda": "U$"
+              },
+              {
+                "parceiro": "Ciclic Seguro Viagem",
+                "pontos_texto": "15  pontos  por R$ 1",
+                "pontos_numericos": 15,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "HERO SEGURO VIAGEM",
+                "pontos_texto": "14  pontos  por R$ 1",
+                "pontos_numericos": 14,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Assist Card Seguro-Viagem",
+                "pontos_texto": "13  pontos  por R$ 1",
+                "pontos_numericos": 13,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Coris",
+                "pontos_texto": "13  pontos  por R$ 1",
+                "pontos_numericos": 13,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Unidas",
+                "pontos_texto": "12  pontos  por R$ 1",
+                "pontos_numericos": 12,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Bulbe Energia",
+                "pontos_texto": "12  pontos  por R$ 1",
+                "pontos_numericos": 12,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Tokio Marine Seguros",
+                "pontos_texto": "12  pontos  por R$ 1",
+                "pontos_numericos": 12,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Embracon",
+                "pontos_texto": "11  pontos  por R$ 1",
+                "pontos_numericos": 11,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Decolar",
+                "pontos_texto": "10  pontos  por R$ 1",
+                "pontos_numericos": 10,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Insider Store",
+                "pontos_texto": "Até   10  pontos  por R$ 1",
+                "pontos_numericos": 10,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Beleza na web",
+                "pontos_texto": "Até   10  pontos  por R$ 1",
+                "pontos_numericos": 10,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Posthaus",
+                "pontos_texto": "Até   10  pontos  por R$ 1",
+                "pontos_numericos": 10,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Universal Assistance – Seguro Viagem",
+                "pontos_texto": "10  pontos  por R$ 1",
+                "pontos_numericos": 10,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Seguro Viagem Bradesco",
+                "pontos_texto": "10  pontos  por R$ 1",
+                "pontos_numericos": 10,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Localiza",
+                "pontos_texto": "10  pontos  por R$ 1",
+                "pontos_numericos": 10,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Liga Vitória - Seguro de Viagem",
+                "pontos_texto": "10  pontos  por R$ 1",
+                "pontos_numericos": 10,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Mobills",
+                "pontos_texto": "10  pontos  por R$ 1",
+                "pontos_numericos": 10,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Mondaine",
+                "pontos_texto": "Até   10  pontos  por R$ 1",
+                "pontos_numericos": 10,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Porto Seguro",
+                "pontos_texto": "Até   10  pontos  por R$ 1",
+                "pontos_numericos": 10,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Piatan Natural",
+                "pontos_texto": "9  pontos  por R$ 1",
+                "pontos_numericos": 9,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "CEA",
+                "pontos_texto": "Até   8  pontos  por R$ 1",
+                "pontos_numericos": 8,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Tia Sônia",
+                "pontos_texto": "8  pontos  por R$ 1",
+                "pontos_numericos": 8,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Globoplay",
+                "pontos_texto": "Até   8  pontos  por R$ 1",
+                "pontos_numericos": 8,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Hope Resort",
+                "pontos_texto": "8  pontos  por R$ 1",
+                "pontos_numericos": 8,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Fóssil",
+                "pontos_texto": "8  pontos  por R$ 1",
+                "pontos_numericos": 8,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Technos",
+                "pontos_texto": "8  pontos  por R$ 1",
+                "pontos_numericos": 8,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "O Boticario",
+                "pontos_texto": "Até   7  pontos  por R$ 1",
+                "pontos_numericos": 7,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Carrefour Mercado",
+                "pontos_texto": "Até   7  pontos  por R$ 1",
+                "pontos_numericos": 7,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "MedSênior",
+                "pontos_texto": "7  pontos  por R$ 1",
+                "pontos_numericos": 7,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Riachuelo",
+                "pontos_texto": "6  pontos  por R$ 1",
+                "pontos_numericos": 6,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Hot Beach",
+                "pontos_texto": "6  pontos  por R$ 1",
+                "pontos_numericos": 6,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Abelha Rainha",
+                "pontos_texto": "6  pontos  por R$ 1",
+                "pontos_numericos": 6,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "EDP",
+                "pontos_texto": "6  pontos  por R$ 1",
+                "pontos_numericos": 6,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Angeloni",
+                "pontos_texto": "Até   6  pontos  por R$ 1",
+                "pontos_numericos": 6,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Avon",
+                "pontos_texto": "Até   6  pontos  por R$ 1",
+                "pontos_numericos": 6,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Claro",
+                "pontos_texto": "6  pontos  por R$ 1",
+                "pontos_numericos": 6,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "BO.BÔ",
+                "pontos_texto": "6  pontos  por R$ 1",
+                "pontos_numericos": 6,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Rentalcars",
+                "pontos_texto": "6  pontos  por U$ 1",
+                "pontos_numericos": 6,
+                "moeda": "U$"
+              },
+              {
+                "parceiro": "Hertz Internacional",
+                "pontos_texto": "6  pontos  por U$ 1",
+                "pontos_numericos": 6,
+                "moeda": "U$"
+              },
+              {
+                "parceiro": "SulAmérica Plano Odonto",
+                "pontos_texto": "6  pontos  por R$ 1",
+                "pontos_numericos": 6,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "TIM",
+                "pontos_texto": "6  pontos  por R$ 1",
+                "pontos_numericos": 6,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Pura Vida",
+                "pontos_texto": "6  pontos  por R$ 1",
+                "pontos_numericos": 6,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Casas Bahia",
+                "pontos_texto": "Até   5  pontos  por R$ 1",
+                "pontos_numericos": 5,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Extra",
+                "pontos_texto": "Até   5  pontos  por R$ 1",
+                "pontos_numericos": 5,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Democrata",
+                "pontos_texto": "5  pontos  por R$ 1",
+                "pontos_numericos": 5,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Cestas Michelli",
+                "pontos_texto": "5  pontos  por R$ 1",
+                "pontos_numericos": 5,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Giuliana Flores",
+                "pontos_texto": "5  pontos  por R$ 1",
+                "pontos_numericos": 5,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Localiza Internacional",
+                "pontos_texto": "5  pontos  por U$ 1",
+                "pontos_numericos": 5,
+                "moeda": "U$"
+              },
+              {
+                "parceiro": "Renner",
+                "pontos_texto": "5  pontos  por R$ 1",
+                "pontos_numericos": 5,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Rentcars",
+                "pontos_texto": "5  pontos  por U$ 1",
+                "pontos_numericos": 5,
+                "moeda": "U$"
+              },
+              {
+                "parceiro": "TripChip",
+                "pontos_texto": "5  pontos  por R$ 1",
+                "pontos_numericos": 5,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Maltacor",
+                "pontos_texto": "5  pontos  por R$ 1",
+                "pontos_numericos": 5,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Magalu",
+                "pontos_texto": "4  pontos  por R$ 1",
+                "pontos_numericos": 4,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Hoteis com",
+                "pontos_texto": "4  pontos  por R$ 1",
+                "pontos_numericos": 4,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Pontofrio",
+                "pontos_texto": "4  pontos  por R$ 1",
+                "pontos_numericos": 4,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Booking com",
+                "pontos_texto": "4  pontos  por U$ 1",
+                "pontos_numericos": 4,
+                "moeda": "U$"
+              },
+              {
+                "parceiro": "Farmacias App",
+                "pontos_texto": "4  pontos  por R$ 1",
+                "pontos_numericos": 4,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Beto Carrero World",
+                "pontos_texto": "4  pontos  por R$ 1",
+                "pontos_numericos": 4,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Forever Liss",
+                "pontos_texto": "4  pontos  por R$ 1",
+                "pontos_numericos": 4,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Portallar",
+                "pontos_texto": "4  pontos  por R$ 1",
+                "pontos_numericos": 4,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Allianz",
+                "pontos_texto": "4  pontos  por R$ 1",
+                "pontos_numericos": 4,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Basicamente",
+                "pontos_texto": "4  pontos  por R$ 1",
+                "pontos_numericos": 4,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Ciclic Seguro Celular",
+                "pontos_texto": "4  pontos  por R$ 1",
+                "pontos_numericos": 4,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Grupo Dreams",
+                "pontos_texto": "4  pontos  por R$ 1",
+                "pontos_numericos": 4,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Euro",
+                "pontos_texto": "4  pontos  por R$ 1",
+                "pontos_numericos": 4,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Colcci",
+                "pontos_texto": "4  pontos  por R$ 1",
+                "pontos_numericos": 4,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Localiza Meoo",
+                "pontos_texto": "4  pontos  por R$ 1",
+                "pontos_numericos": 4,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Natura",
+                "pontos_texto": "Até   4  pontos  por R$ 1",
+                "pontos_numericos": 4,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Sioux Seguro Celular",
+                "pontos_texto": "4  pontos  por R$ 1",
+                "pontos_numericos": 4,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Hering",
+                "pontos_texto": "3  pontos  por R$ 1",
+                "pontos_numericos": 3,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Coffee Mais",
+                "pontos_texto": "Até   3  pontos  por R$ 1",
+                "pontos_numericos": 3,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Crocs",
+                "pontos_texto": "3  pontos  por R$ 1",
+                "pontos_numericos": 3,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Beach Park Ingressos",
+                "pontos_texto": "3  pontos  por R$ 1",
+                "pontos_numericos": 3,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Morana",
+                "pontos_texto": "3  pontos  por R$ 1",
+                "pontos_numericos": 3,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Zissou",
+                "pontos_texto": "3  pontos  por R$ 1",
+                "pontos_numericos": 3,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Summerville",
+                "pontos_texto": "3  pontos  por R$ 1",
+                "pontos_numericos": 3,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Monte Carlo",
+                "pontos_texto": "3  pontos  por R$ 1",
+                "pontos_numericos": 3,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Shiseido",
+                "pontos_texto": "3  pontos  por R$ 1",
+                "pontos_numericos": 3,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Yvy",
+                "pontos_texto": "3  pontos  por R$ 1",
+                "pontos_numericos": 3,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Café Orfeu",
+                "pontos_texto": "3  pontos  por R$ 1",
+                "pontos_numericos": 3,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Beyoung",
+                "pontos_texto": "3  pontos  por R$ 1",
+                "pontos_numericos": 3,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Basico.com",
+                "pontos_texto": "3  pontos  por R$ 1",
+                "pontos_numericos": 3,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Dudalina",
+                "pontos_texto": "3  pontos  por R$ 1",
+                "pontos_numericos": 3,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Dr Jones",
+                "pontos_texto": "3  pontos  por R$ 1",
+                "pontos_numericos": 3,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Câmbio Online",
+                "pontos_texto": "3  pontos  por U$ 1",
+                "pontos_numericos": 3,
+                "moeda": "U$"
+              },
+              {
+                "parceiro": "Individual",
+                "pontos_texto": "Até   3  pontos  por R$ 1",
+                "pontos_numericos": 3,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "John John",
+                "pontos_texto": "3  pontos  por R$ 1",
+                "pontos_numericos": 3,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Quintess",
+                "pontos_texto": "3  pontos  por R$ 1",
+                "pontos_numericos": 3,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "LE LIS",
+                "pontos_texto": "3  pontos  por R$ 1",
+                "pontos_numericos": 3,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Liga Vitória Seguro Residencial",
+                "pontos_texto": "3  pontos  por R$ 1",
+                "pontos_numericos": 3,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Liga Vitória Seguro de Vida",
+                "pontos_texto": "3  pontos  por R$ 1",
+                "pontos_numericos": 3,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Nars",
+                "pontos_texto": "3  pontos  por R$ 1",
+                "pontos_numericos": 3,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Next Seguro Viagem",
+                "pontos_texto": "3  pontos  por R$ 1",
+                "pontos_numericos": 3,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "O.U.i Paris",
+                "pontos_texto": "3  pontos  por R$ 1",
+                "pontos_numericos": 3,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Beleza na Web PRO",
+                "pontos_texto": "Até   3  pontos  por R$ 1",
+                "pontos_numericos": 3,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Qcompra",
+                "pontos_texto": "3  pontos  por R$ 1",
+                "pontos_numericos": 3,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Quem Disse, Berenice?",
+                "pontos_texto": "3  pontos  por R$ 1",
+                "pontos_numericos": 3,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Truss",
+                "pontos_texto": "3  pontos  por R$ 1",
+                "pontos_numericos": 3,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Vult",
+                "pontos_texto": "3  pontos  por R$ 1",
+                "pontos_numericos": 3,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Fast Shop",
+                "pontos_texto": "Até   2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Shopee",
+                "pontos_texto": "Até   2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Petlove",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Camicado",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Petz",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Nike",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "ClickBus",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Centauro",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Agaxtur Cruzeiros",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Época Cosméticos",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Gazin",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Decathlon",
+                "pontos_texto": "Até   2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Aramis",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Havaianas",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Eudora",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Movida",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Puket",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Buser",
+                "pontos_texto": "Até   2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Samsonite",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Oceane",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Imaginarium",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Meia Sola",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Beach Park Hospedagens",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "New Balance",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Malwee",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "avis",
+                "pontos_texto": "Até   2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Fila",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Bombay Herbs & Spices",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Go case",
+                "pontos_texto": "Até   2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Coliseu",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Faber-Castell",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Osklen",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Speedo",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Lacoste",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Oxford",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Studio Z",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Luxury Loyalty",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Thule",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Buddha Spa",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Pado",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Foco",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Wise UP",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Bankei",
+                "pontos_texto": "2  pontos  por R$ 5",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Bradesco Capitalização",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Ellus",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Umbro",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Guess",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Hope",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Bobstore",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Richards",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Shoestock",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Netshoes",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Porto Faz",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Reserva",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Reservecar",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Seculus",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Seus Ingressos",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Salinas",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Budget",
+                "pontos_texto": "Até   2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Viajar",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "VR Collezioni",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Zee.Dog",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Zee.Now",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Zattini",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Cartão de Todos",
+                "pontos_texto": "Até   2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Converse",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Suhai Seguradora",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Urban",
+                "pontos_texto": "2  pontos  por R$ 1",
+                "pontos_numericos": 2,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Amazon",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Mercado Livre",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Midea",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Aliexpress",
+                "pontos_texto": "Até   1  ponto  por U$ 1",
+                "pontos_numericos": 1,
+                "moeda": "U$"
+              },
+              {
+                "parceiro": "Beep",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Sephora",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Loccitane",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "ADCOS",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "LIVE!",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Bagaggio",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "ABC da Construcao",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Vivara",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Loungerie",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Easy Live",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Mistral",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Bibi",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Supernosso",
+                "pontos_texto": "1  ponto  por R$ 3",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "AMOBELEZA",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Liz",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "PneuStore",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Granado",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Mevo Farma",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Mobly",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Asics",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Caffeine Army",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Klabin ForYou",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Spicy",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Sixt",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Portal das Malas",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Cook Eletroraro",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Baianão",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Clima Rio",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "PerfectDraft (Ambev)",
+                "pontos_texto": "Até   1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Divvino",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Trocafy",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "MaxRacer",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Hero Seguro Celular",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Creditas",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Carrefour Shopping",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Dafiti",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Dako",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Drogarias Pacheco",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Drogaria Sao Paulo",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Dufrio",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Sam's Club - E-commerce",
+                "pontos_texto": "Até   1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "elbo",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Frigelar",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Cabana Magazine",
+                "pontos_texto": "Até   1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Guldi",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Horas Magicas",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Loccitane au Bresil",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "LEGO",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Quero-Quero",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Liga Vitória Seguro Auto",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Liga Vitória Seguro Moto",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "MAPFRE Seguro Auto",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Seguro Residencial MAPFRE",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Hering Outlet",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Olympikus",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Probiótica",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Quero Passagem",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Estoque",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Oficina",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Max Titanium",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Top Móveis",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Travelex",
+                "pontos_texto": "1  ponto  por U$ 1",
+                "pontos_numericos": 1,
+                "moeda": "U$"
+              },
+              {
+                "parceiro": "Under Armour",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Mizuno",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Home Angels",
+                "pontos_texto": "1  ponto  por R$ 10",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "ACER",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Alura",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Cinemark",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Estapar",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Kabum!",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Outback",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Playstation",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Universal Music",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              },
+              {
+                "parceiro": "Zé Delivery",
+                "pontos_texto": "1  ponto  por R$ 1",
+                "pontos_numericos": 1,
+                "moeda": "R$"
+              }
+            ]
+          },
+          "webhookUrl": "https://n8n.app.samuelsantos.dev.br/webhook-test/d2ed5def-e42e-4562-b962-b51b6b42bb6a",
+          "executionMode": "test"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Code in Python (Native)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Code in Python (Native)": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Code in Python (Native)1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Enviar texto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in Python (Native)1": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "timezone": "America/Sao_Paulo",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "2888601b-315e-40a9-9ea3-31e555a858ab",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "de9fdde46c8a801700abae48039c06f99e556794f9f664e4af225f9c88de243e"
+  },
+  "id": "kBsAMD2vXPbtdux5",
+  "tags": []
+}
